@@ -36,7 +36,7 @@ class WordleDictionaryLoaderTest {
     @Test
     @DisplayName("Загрузить словарь, если файл существует по переданному пути")
     void shouldLoadDictionary_whenFileExistsAtGivenPath() throws IOException {
-        String path = resourcePath("words_ru_test.txt");
+        String path = getResourcePath("words_ru_test.txt");
         WordleDictionary dictionary = WordleDictionaryLoader.loadDictionary(path);
 
         assertEquals("слово", dictionary.getWords().getFirst());
@@ -44,15 +44,13 @@ class WordleDictionaryLoaderTest {
         assertEquals("абзац", dictionary.getWords().get(2));
     }
 
-    private String resourcePath(String name) {
-        URL url = getClass().getResource("/" + name);
-        if (url == null) {
-            throw new IllegalArgumentException(name + " не найден в /test/resources");
+    private String getResourcePath(String name) {
+        Path path = Path.of("test", "resources", name);
+
+        if (!path.toFile().exists()) {
+            throw new IllegalArgumentException(name + " не найден, проверьте путь: " + path.toAbsolutePath());
         }
-        try {
-            return Path.of(url.toURI()).toString();
-        } catch (URISyntaxException e) {
-            throw new IllegalStateException("Некорректный URI для ресурса: " + name, e);
-        }
+
+        return path.toString();
     }
 }
