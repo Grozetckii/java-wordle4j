@@ -45,7 +45,7 @@ public class Wordle {
         }
     }
 
-    static void runGame(String dictFilePath, PrintWriter log) throws WordleProgramException {
+    private static void runGame(String dictFilePath, PrintWriter log) throws WordleProgramException {
         log.println("=== Запуск Wordle ===");
 
         WordleDictionary dictionary;
